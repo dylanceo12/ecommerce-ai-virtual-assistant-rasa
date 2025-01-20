@@ -1,0 +1,14 @@
+version: "3.1"
+rules:
+
+- rule: Handle valid orders
+  steps:
+  - slot_was_set:
+      - order_status: "valid"
+  - action: action_listen
+
+- rule: Handle invalid orders
+  steps:
+  - slot_was_set:
+      - order_status: "invalid"
+  - action: utter_invalid_order_id

@@ -1,0 +1,86 @@
+version: "3.1"
+stories:
+
+# Greeting and General Chat
+- story: User says hello
+  steps:
+  - intent: general_chat
+  - action: utter_greet
+
+- story: User asks how the bot is doing
+  steps:
+  - intent: general_chat
+    user: "How are you?"
+  - action: utter_greet
+
+# FAQ Scenarios
+- story: User asks about return policy
+  steps:
+  - intent: faq_inquiry
+    user: "What’s your return policy?"
+  - action: utter_faq_return_policy
+
+- story: User asks about order cancellation
+  steps:
+  - intent: faq_inquiry
+    user: "How do I cancel an order?"
+  - action: utter_faq_order_cancellation
+
+- story: User asks about return timeframe
+  steps:
+  - intent: faq_inquiry
+    user: "Can I return an item after 30 days?"
+  - action: utter_faq_return_policy
+
+# Product Search Scenarios
+- story: User searches for wireless headphones
+  steps:
+  - intent: product_search
+    entities:
+      - product: "wireless headphones"
+      - budget: "$100"
+  - action: action_product_recommendation
+
+- story: User searches for laptops under budget
+  steps:
+  - intent: product_search
+    entities:
+      - product: "laptops"
+      - budget: "$500"
+  - action: action_product_recommendation
+
+- story: User searches for a smartphone
+  steps:
+  - intent: product_search
+    entities:
+      - product: "smartphone"
+      - budget: "$200"
+  - action: action_product_recommendation
+
+# Order Tracking Scenarios
+- story: User tracks a valid order
+  steps:
+  - intent: order_tracking
+    entities:
+      - order_id: "54321"
+  - action: action_track_order
+  - slot_was_set:
+      - order_status: "valid"
+  - action: action_listen
+
+- story: User tracks an invalid order
+  steps:
+  - intent: order_tracking
+    entities:
+      - order_id: "67890"
+  - action: action_track_order
+  - slot_was_set:
+      - order_status: "invalid"
+  - action: utter_invalid_order_id
+
+# RAG-based FAQ
+- story: User asks a complex FAQ with RAG
+  steps:
+  - intent: faq_inquiry
+    user: "What’s your delivery policy?"
+  - action: action_faq_with_rag

@@ -1,0 +1,57 @@
+{
+  "type": "MaxHistoryTrackerFeaturizer",
+  "state_featurizer": {
+    "action_texts": [],
+    "entity_tag_specs": [],
+    "feature_states": {
+      "intent": {
+        "back": 0,
+        "faq_inquiry": 1,
+        "general_chat": 2,
+        "nlu_fallback": 3,
+        "order_tracking": 4,
+        "out_of_scope": 5,
+        "product_search": 6,
+        "restart": 7,
+        "session_start": 8
+      },
+      "action_name": {
+        "action_listen": 0,
+        "action_restart": 1,
+        "action_session_start": 2,
+        "action_default_fallback": 3,
+        "action_deactivate_loop": 4,
+        "action_revert_fallback_events": 5,
+        "action_default_ask_affirmation": 6,
+        "action_default_ask_rephrase": 7,
+        "action_two_stage_fallback": 8,
+        "action_unlikely_intent": 9,
+        "action_back": 10,
+        "...": 11,
+        "action_extract_slots": 12,
+        "action_track_order": 13,
+        "action_faq_with_llm": 14,
+        "action_product_recommendation": 15,
+        "action_faq_with_rag": 16,
+        "utter_faq_order_cancellation": 17,
+        "utter_faq_return_policy": 18,
+        "utter_greet": 19,
+        "utter_invalid_order_id": 20,
+        "utter_product_recommendation": 21
+      },
+      "entities": {
+        "budget": 0,
+        "order_id": 1,
+        "product": 2
+      },
+      "slots": {
+        "order_status_0": 0,
+        "product_0": 1,
+        "budget_0": 2
+      },
+      "active_loop": {}
+    }
+  },
+  "remove_duplicates": true,
+  "max_history": 5
+}

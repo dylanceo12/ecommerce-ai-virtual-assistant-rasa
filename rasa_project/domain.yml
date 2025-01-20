@@ -1,0 +1,55 @@
+version: "3.1"
+
+intents:
+  - general_chat
+  - faq_inquiry
+  - product_search
+  - order_tracking
+
+entities:
+  - product
+  - budget
+  - order_id
+
+slots:
+  order_status:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  product:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: product
+
+  budget:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: budget
+
+responses:
+  utter_greet:
+    - text: "Hello! How can I assist you today?"
+
+  utter_faq_return_policy:
+    - text: "You can return items within 30 days."
+
+  utter_faq_order_cancellation:
+    - text: "You can cancel an order from your account dashboard."
+
+  utter_product_recommendation:
+    - text: "Here are some options for {product}. Would you like to know more?"
+
+  utter_invalid_order_id:
+    - text: "I couldn't find any order with that ID. Please check and try again."
+
+actions:
+  - action_track_order
+  - action_faq_with_llm
+  - action_product_recommendation
+  - action_faq_with_rag

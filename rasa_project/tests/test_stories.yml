@@ -1,0 +1,22 @@
+version: "3.1"
+stories:
+- story: Test FAQ response
+  steps:
+  - intent: faq_inquiry
+    user: "What is your return policy?"
+  - action: utter_faq_return_policy
+
+#- story: Test product search
+#  steps:
+#  - intent: product_search
+#    entities:
+#      - product: "wireless headphones"
+#      - budget: "$100"
+#  - action: action_product_recommendation
+
+- story: Test order tracking
+  steps:
+  - intent: order_tracking
+    entities:
+      - order_id: "54321"
+  - action: action_track_order

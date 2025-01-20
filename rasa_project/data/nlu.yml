@@ -1,0 +1,25 @@
+version: "3.1"
+nlu:
+- intent: product_search
+  examples: |
+    - Show me [wireless headphones](product) under $100
+    - Find [laptops](product) under $500
+    - I need a [smartphone](product) under $200
+
+- intent: faq_inquiry
+  examples: |
+    - What’s your return policy?
+    - How do I cancel an order?
+    - Can I return an item after 30 days?
+
+- intent: order_tracking
+  examples: |
+    - Track my order #[12345](order_id)
+    - Where is order #[54321](order_id)?
+    - What’s the status of my order #[67890](order_id)?
+
+- intent: general_chat
+  examples: |
+    - Hello!
+    - Hi there
+    - How are you?
